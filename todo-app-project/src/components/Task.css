@@ -1,0 +1,53 @@
+.all-tasks-container {
+    margin-top: 30px;
+}
+
+.task-container {
+    background-color: rgb(238, 233, 233);
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+
+.text-task {
+    display: inline-block;
+    width: 200px;
+}
+
+.delete-button {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: rgb(202, 76, 76);
+    color : white;
+}
+
+.complate-task {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    background-color: rgb(19, 156, 19);
+    margin-left: 10px;
+    border-radius: 50%;
+}
+
+.renaim-button {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+
+.renaim-button:hover {
+    background-color: rgb(103, 218, 103);
+}
+
+.button-container-task {
+    display: flex;
+    justify-content: space-between;
+}
