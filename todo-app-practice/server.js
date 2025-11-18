@@ -1,8 +1,13 @@
 import express  from "express";
+import joi from "joi";
 import cors from "cors";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+const taskSchema = joi.object({
+    title: joi.string().min(3).max(100).required()
+});
 
 app.use(cors());
 app.use(express.json());
@@ -28,12 +33,17 @@ app.get("/api/task/:id", (req, res) => {
 
 app.post("/api/tasks", (req, res) => {
     const { title } = req.body;
-    if (!title) {
-        return res.status(400).json({ error: "Title is required" });
+    const { error } = taskSchema.validate({ title });
+
+    if (error) {
+        return res.status(400).json({ 
+            error: error.details[0].message 
+        });
     }
+
     const newTask = { id: nextId++, title, completed: false };
     tasks.push(newTask);
-    res.status(201).json(newTask);
+    res.status(201).json('201 Created');
 });
 
 app.put("/api/tasks/:id", (req, res) => {
