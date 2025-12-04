@@ -34,10 +34,16 @@ export function InputTask() {
         setInputText(event.target.value);
     }
 
+    function saveInputKey(event) {
+        if (event.key === 'Enter') {
+            addTask();
+        }
+    }
+
     return (
         <div className="input-task-container">
             <input className="input-task-text" type="text" placeholder="New Task"
-                value={inputText} onChange={(event) => inputTextTask(event)} />
+                value={inputText} onChange={inputTextTask} onKeyDown={saveInputKey} />
             <button onClick={addToTask} className="add-to-task-button" >Add Task</button>
         </div>
     )

@@ -8,17 +8,16 @@ export function createTask(data) {
 export async function getAllTask() {
     const response = await Task.find().sort({ dueDate: -1 });
     return response;
-    //console.log(`Знайдено: ${response}`);
 }
 
 export async function getTaskById(id) {
     const response = await Task.findById(id);
-    console.log(`Знайдено за id: ${response}`);
+    return response;
 }
 
 export async function getTaskByStatus(status) {
     const response = await Task.find({ status: status });
-    console.log(`Знайдено за статусом: ${response}`);
+    return response;
 }
 
 export async function updateTask(id, updateDate) {

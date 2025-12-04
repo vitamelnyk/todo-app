@@ -32,16 +32,16 @@ export function Tasks({ tasks }) {
         <div className="all-tasks-container">
             {tasks.map(task => {
                 return (
-                    <div key={task.id} className="task-container" >
+                    <div key={task._id} className="task-container" >
                         <p className="text-task">{task.title}</p>
-                        <div className="complate-task" style={{ opacity: task.completed ? 1 : 0 }}></div>
+                        <div className="complate-task" style={{ opacity: task.status === 'completed' ? 1 : 0 }}></div>
                         {taskStatus && (
                             <div className="button-container-task">
-                                <button onClick={() => deleteButton(task.id)} className="delete-button" >
+                                <button onClick={() => deleteButton(task._id)} className="delete-button" >
                                     Delete
                                 </button>
-                                <button className="renaim-button" onClick={() => completionTaskButton(task.id)} >
-                                    {task.completed ? 'Not done' : 'Done'}
+                                <button className="renaim-button" onClick={() => completionTaskButton(task._id)} >
+                                    {task.status === 'completed' ? 'Not done' : 'Done'}
                                 </button>
                             </div>
                         )}
