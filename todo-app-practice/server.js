@@ -1,6 +1,22 @@
 import express  from "express";
 import joi from "joi";
 import cors from "cors";
+import mongoose from "mongoose";
+import { createTask, getAllTask, getTaskById, getTaskByStatus, updateTask, markAsCompleted, deleteTask } from './controllers/TaskController.js';
+
+const dbURI = 'mongodb+srv://vm6618345_db_user:11223344aaqq@practice.h5lj6bi.mongodb.net/TaskDB';
+mongoose.connect(dbURI).then(() => {
+    console.log('Успішно підключено до MongoDB')
+}).catch((err) => {
+    console.log(`Помилка підключення: ${err}`);
+});
+//createTask({ title: 'First Task', description: 'This is the first task', status: 'completed' });
+const tasksData = await getAllTask();
+await getTaskById('6930494464728de97e0f6595');
+await getTaskByStatus('completed');
+//await updateTask('6930494464728de97e0f6595', { status: 'completed' });
+
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,7 +36,7 @@ let tasks = [
 let nextId = 3;
 
 app.get("/api/tasks", (req, res) => {
-    res.json(tasks);
+    res.json(tasksData);
 });
 
 app.get("/api/task/:id", (req, res) => {
