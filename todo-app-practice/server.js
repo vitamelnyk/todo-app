@@ -2,7 +2,15 @@ import express  from "express";
 import joi from "joi";
 import cors from "cors";
 import mongoose from "mongoose";
-import { createTask, getAllTask, getTaskById, getTaskByStatus, updateTask, markAsCompleted, deleteTask, getTaskSummary } from './controllers/TaskController.js';
+import { 
+    createTask, 
+    getAllTask, 
+    getTaskById, 
+    getTaskByStatus, 
+    updateTask, 
+    markAsCompleted, 
+    deleteTask, 
+    getTaskSummary } from './controllers/TaskController.js';
 
 const dbURI = 'mongodb+srv://vm6618345_db_user:11223344aaqq@practice.h5lj6bi.mongodb.net/TaskDB';
 const app = express();
@@ -77,5 +85,5 @@ app.delete("/api/tasks/:id", async (req, res) => {
 })
 
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+    console.log(`Server is running on ${PORT}`);
 });
