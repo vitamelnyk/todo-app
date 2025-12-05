@@ -2,7 +2,7 @@ import express  from "express";
 import joi from "joi";
 import cors from "cors";
 import mongoose from "mongoose";
-import { createTask, getAllTask, getTaskById, getTaskByStatus, updateTask, markAsCompleted, deleteTask } from './controllers/TaskController.js';
+import { createTask, getAllTask, getTaskById, getTaskByStatus, updateTask, markAsCompleted, deleteTask, getTaskSummary } from './controllers/TaskController.js';
 
 const dbURI = 'mongodb+srv://vm6618345_db_user:11223344aaqq@practice.h5lj6bi.mongodb.net/TaskDB';
 const app = express();
@@ -17,6 +17,7 @@ async function connectToDB(dbURI) {
     }
 }
 await connectToDB(dbURI);
+await getTaskSummary();
 
 const taskSchema = joi.object({
     title: joi.string().min(3).max(100).required()
@@ -58,7 +59,7 @@ app.put("/api/tasks/:id", async (req, res) => {
     }
 
     if (task.status === 'completed') {
-         await updateTask(id, { status: 'peding' });
+         await updateTask(id, { status: 'pending' });
     } else {
         await markAsCompleted(id);
     }

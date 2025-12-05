@@ -3,10 +3,12 @@ import Task from '../models/Task.js';
 export function createTask(data) {
     const task = new Task(data);
     task.save();
+    console.log(`Створено: ${task}`);
 }
 
 export async function getAllTask() {
     const response = await Task.find().sort({ dueDate: -1 });
+    console.log(`Отримано всі завдання: ${response}`);
     return response;
 }
 
@@ -33,4 +35,18 @@ export async function markAsCompleted(id) {
 export async function deleteTask(id) {
     const response = await Task.findByIdAndDelete(id);
     console.log(`Видалено: ${response}`);
+}
+
+export async function getTaskSummary() {
+    try {
+        const response = await Task.aggregate([
+            { $group: {
+                _id: "$status",
+                total: { $sum: 1 }
+            }}
+        ]);
+        console.log(response);
+    } catch (err) {
+        console.log(`Помилка отримання зведення: ${err}`);
+    }
 }
