@@ -8,7 +8,6 @@ export function createTask(data) {
 
 export async function getAllTask() {
     const response = await Task.find().sort({ dueDate: -1 });
-    console.log(`Отримано всі завдання: ${response}`);
     return response;
 }
 
